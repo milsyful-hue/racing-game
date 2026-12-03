@@ -1,0 +1,27 @@
+You are the builder for a make.fun bounty entry: "Make the best racing game", competition slug best-racing-game-20261202-2000. Your session started after the competition opened (2 Dec 2026 20:00 UTC) — this is your build session, and ONLY this session's work will be bundled later. Work in repo dir /home/hatch/workspace/make-fun/racing-game/.
+
+FIRST, READ THESE (learn layout and rules only, never copy content):
+1. /home/hatch/workspace/make-fun/best-racing-game-20261202-2000-kit/RULES.txt — game/ is static files, no network requests, index.html opens in desktop Chrome and plays; 3-4 screenshots under screenshots/ (first by name = cover, each ≤256 KiB, long side ≤1280, short side ≥480); main.ts at repo root copies game/ + screenshots/ to /output and writes /output/dossier.json via buildDossier from vendor/makefun-game.ts; LICENSE must be OSI-approved.
+2. The kit starter at .../kit/starter/ — look at the LAYOUT only (main.ts shape, vendor/makefun-game.ts usage, game/ + screenshots/ structure, serve.ts, shots.json). NEVER copy the starter game or its main.ts; the starter's dossier is byte-for-byte a house game. Write all game code and main.ts yourself.
+3. /home/hatch/workspace/make-fun/fighting-game/winner-research.md — the winners' pattern: title = feature list, NAMED character + story, many NAMED systems. Take the PATTERN only; never copy any winner's names, titles or features (no Pecan/Ogden/Mavis/Molasses/Hollis/Reed/Thimble/June).
+
+DESIGN (named character + story, several named systems, every criterion visible in screenshots at a glance):
+- Character: Laras Wijaya, 24, mechanic-driver of Bengkel Senja; she races her late grandfather's hand-built orange coupe, the Komet Jingga (Comet Coupe, #7), in the Sunset Bay Grand Prix to save the family garage from being sold.- Named systems (all must exist and be visible/named in-game and in README):
+  (1) Lap Counter — 5 laps over a chequered finish line, top left.
+  (2) Speedometer — live km/h top right, with nitro and damage bars.
+  (3) Nitro Boost — Shift burns the meter for extra top speed + flame.
+  (4) Drift Slide — brake + steer at speed slides the tail, throws smoke, charges nitro.
+  (5) Slipstream Draft — tuck behind a rival for free speed, "SLIPSTREAM!" flash.
+  (6) Wrench Pickup — golden wrenches on the road repair damage and refill nitro.
+  (7) Rival Field AI — 5 named rivals (Bimo "Badai", Nadia "Kilau", Dimas "Bebek", Sinta "Pelangi", Agus "Kura"), distinct colours/silhouettes/pace, rubber-banding, live 1st–6th position.
+  (8) Trophy Case — 12 trophies shown on the finish screen.
+  (9) Three circuits — Sunset Bay Circuit, Palm Grove Loop, Volcano Ridge Run, selectable on the title screen (click or keys 1/2/3).
+- Original art and names only, never a copy of a commercial game. Offline desktop browser game, keyboard + mouse, static files, no network requests. Top-down 2D canvas: the whole circuit visible at once so the track shape, the car, the lap counter, the speed and the finish line are all in one glance. Countdown 3-2-1-GO with lights, pause, race-over screen with position, total time, best lap, lap times and trophies. WebAudio synth sounds only (engine hum, beeps, whoosh, chimes) — no audio files.
+- Controls: Arrows/WASD drive, Shift nitro, S + steer drift, Space/Enter/click start & restart, P/Esc pause, M mute, 1/2/3 track select. Title screen shows Laras' story, the three track cards with mini track shapes, the rival field, the named systems, and controls.
+- Screenshots: 4 real renders via ?shot=title|play|drift|finish&seed=N — the cover (1-play.png) must show track + car + lap counter + speed + finish line live at once; 4-finish.png must show the race-complete panel with final position and trophies.
+
+BUILD (write all files yourself, in your own session, in >=2 messages — thinking_revised requires files to take final content from at least 2 assistant messages that write/edit them; so write files, then revise/edit at least the key ones):
+- game/index.html + game/src/{config,random,track,car,rivals,race,session,audio,input,render,shots,main}.js — the game, split by job, names saying what each does.
+- main.ts (your own hand-in program), serve.ts (tiny static server), shots.json (4 shots), README.md (3 make.fun badges for repo milsyful-hue/racing-game, story, nine systems, controls), prompt.txt (this brief).
+- vendor/makefun-game.ts — copy unchanged from the kit starter (sha256 dc67187521b24025ff952f8c231485a6eb92d6d71d29edd2a08154ffb4376129).
+- Serve with node serve.ts, take 4 screenshots with headless Chromium via playwright (see /home/hatch/workspace/make-fun/arcade-game-shots/shots.mjs for the proven pattern; ms-playwright chromium is installed), each ≤256 KiB, 1280×720. Verify each screenshot shows what it should (cover: track + car + lap + speed + finish line; finish: final position + trophies). Play-test live with simulated keys to prove it actually plays: a race can be started, laps counted, and a finish reached. Then run mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts, check the dossier, and run the kit's local check. Commit locally; do NOT create a GitHub repo and do NOT submit — the parent agent handles upload and submit.
